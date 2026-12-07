@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>OLYMPUS — Guía de Rutina &amp; Registro de Pesos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="#/" data-route="#/">
+        <span class="logo-emblem" aria-hidden="true">☀</span>
+        <span class="logo-text">
+          <strong>OLYMPUS</strong>
+          <small>FOCUS · RUTINA</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Días de rutina">
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span>Días</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#/" data-route="#/">Inicio</a></li>
+          <li><a href="#/dia/1" data-route="#/dia/1">Día 1 · Push</a></li>
+          <li><a href="#/dia/2" data-route="#/dia/2">Día 2 · Espalda</a></li>
+          <li><a href="#/dia/3" data-route="#/dia/3">Día 3 · Pierna</a></li>
+          <li><a href="#/dia/4" data-route="#/dia/4">Día 4 · Descanso</a></li>
+          <li><a href="#/dia/5" data-route="#/dia/5">Día 5 · Torso</a></li>
+          <li><a href="#/dia/6" data-route="#/dia/6">Día 6 · Pierna</a></li>
+          <li><a href="#/dia/7" data-route="#/dia/7">Día 7 · Descanso</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="action-pill" id="btn-open-profile" command="show-modal" commandfor="profile-dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>
+          </svg>
+          <span id="active-user-label">Elegir Atleta</span>
+        </button>
+
+        <button type="button" class="action-pill action-pill--gold" id="btn-open-telegram" command="show-modal" commandfor="telegram-dialog" title="Configurar canal de Telegram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path d="M22 2L11 13"/>
+            <path d="M22 2L15 22l-4-9-9-4 20-7z"/>
+          </svg>
+          <span class="telegram-status-text" id="telegram-status-label">Telegram</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-open-backup" command="show-modal" commandfor="backup-dialog" aria-label="Respaldo e importación JSON" title="Respaldo e importación JSON">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">OLYMPUS · GUÍA DE ENTRENAMIENTO &amp; REGISTRO LOCAL</p>
+      <p class="footer-note">Datos guardados en este dispositivo por nombre de atleta · Sincronización directa vía Bot de Telegram</p>
+    </div>
+  </footer>
+
+  <!-- Modal: Perfil de Atleta (sin registro ni DB) -->
+  <dialog id="profile-dialog" class="olympus-dialog" closedby="any" aria-labelledby="profile-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <p class="dialog-kicker">IDENTIDAD LOCAL</p>
+          <h1 id="profile-dialog-title">Perfil de Atleta</h1>
+        </div>
+        <button type="button" class="dialog-close" command="close" commandfor="profile-dialog" aria-label="Cerrar diálogo">✕</button>
+      </header>
+
+      <div class="dialog-body">
+        <p class="dialog-desc">
+          Cada persona guarda sus propios pesos y récords en local con su nombre. No requiere contraseña ni base de datos.
+        </p>
+
+        <form id="profile-form" class="olympus-form">
+          <div class="field">
+            <label for="athlete-name-input">Nombre del atleta <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="athlete-name-input"
+              name="athleteName"
+              placeholder="Ej. Carlos, Sofía, Mateo..."
+              maxlength="40"
+              autocomplete="name"
+              required
+              autofocus
+            >
+          </div>
+
+          <fieldset class="unit-fieldset">
+            <legend>Unidad de peso</legend>
+            <div class="radio-row">
+              <label class="radio-chip">
+                <input type="radio" name="unit" value="kg" checked>
+                <span>Kilogramos (kg)</span>
+              </label>
+              <label class="radio-chip">
+                <input type="radio" name="unit" value="lb">
+                <span>Libras (lb)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn--gold btn--full">Guardar y Activar Perfil</button>
+        </form>
+
+        <section class="saved-profiles-section" id="saved-profiles-section" hidden>
+          <h2 class="section-mini-title">Perfiles en este dispositivo</h2>
+          <ul class="saved-profiles-list" id="saved-profiles-list"></ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Configuración de Telegram -->
+  <dialog id="telegram-dialog" class="olympus-dialog" closedby="any" aria-labelledby="telegram-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <p class="dialog-kicker">SINCRONIZACIÓN SIN SERVIDOR</p>
+          <h1 id="telegram-dialog-title">Canal Bot de Telegram</h1>
+        </div>
+        <button type="button" class="dialog-close" command="close" commandfor="telegram-dialog" aria-label="Cerrar diálogo">✕</button>
+      </header>
+
+      <div class="dialog-body">
+        <p class="dialog-desc">
+          Envía tus pesos y resúmenes diarios directamente a un canal o grupo de Telegram usando tu Bot de <code>@BotFather</code> (agrega el bot como administrador del canal).
+        </p>
+
+        <form id="telegram-form" class="olympus-form">
+          <div class="field">
+            <label for="tg-bot-token">Bot Token</label>
+            <input
+              type="password"
+              id="tg-bot-token"
+              name="botToken"
+              placeholder="123456789:AAH..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              autofocus
+            >
+          </div>
+
+          <div class="field">
+            <label for="tg-chat-id">Channel / Chat ID</label>
+            <input
+              type="text"
+              id="tg-chat-id"
+              name="chatId"
+              placeholder="@tu_canal o -1001234567890"
+              aria-describedby="tg-chat-help"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+            >
+            <span id="tg-chat-help" class="field-hint">Para canales públicos usa @nombre_canal; para privados o grupos usa el ID numérico (-100...).</span>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="tg-auto-send" name="autoSendOnSave">
+            <span>Enviar automáticamente cada ejercicio al guardar peso</span>
+          </label>
+
+          <div class="dialog-actions-grid">
+            <button type="submit" class="btn btn--gold">Guardar Configuración</button>
+            <button type="button" class="btn btn--outline" id="btn-test-telegram">Probar Conexión</button>
+          </div>
+
+          <div class="share-config-box">
+            <button type="button" class="btn btn--ghost btn--full" id="btn-copy-tg-link">
+              Copiar enlace para compartir este bot con otros atletas
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Respaldo / Importación JSON -->
+  <dialog id="backup-dialog" class="olympus-dialog" closedby="any" aria-labelledby="backup-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <p class="dialog-kicker">PORTABILIDAD DE DATOS</p>
+          <h1 id="backup-dialog-title">Respaldo Local (JSON)</h1>
+        </div>
+        <button type="button" class="dialog-close" command="close" commandfor="backup-dialog" aria-label="Cerrar diálogo">✕</button>
+      </header>
+
+      <div class="dialog-body">
+        <p class="dialog-desc">
+          Exporta los registros del atleta activo para cambiar de teléfono o conservar una copia sin usar base de datos.
+        </p>
+
+        <div class="dialog-actions-grid">
+          <button type="button" class="btn btn--gold" id="btn-download-backup">Descargar .json</button>
+          <button type="button" class="btn btn--outline" id="btn-copy-backup">Copiar JSON</button>
+        </div>
+
+        <form id="import-backup-form" class="olympus-form import-section">
+          <div class="field">
+            <label for="backup-import-textarea">Restaurar desde JSON pegado</label>
+            <textarea id="backup-import-textarea" rows="5" placeholder='{"app":"OlympusGym","profile":{...}}'></textarea>
+          </div>
+          <button type="submit" class="btn btn--outline btn--full">Importar y Activar Perfil</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Historial del Ejercicio -->
+  <dialog id="history-dialog" class="olympus-dialog" closedby="any" aria-labelledby="history-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <p class="dialog-kicker" id="history-dialog-kicker">HISTORIAL DE MARCAS</p>
+          <h1 id="history-dialog-title">Ejercicio</h1>
+        </div>
+        <button type="button" class="dialog-close" command="close" commandfor="history-dialog" aria-label="Cerrar diálogo">✕</button>
+      </header>
+      <div class="dialog-body" id="history-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Notificaciones accesibles -->
+  <div class="toast-region" role="region" aria-label="Notificaciones">
+    <div id="toast-popover" class="toast-popover" popover="manual">
+      <span id="toast-message"></span>
+      <button type="button" class="toast-close" popovertarget="toast-popover" popovertargetaction="hide" aria-label="Cerrar notificación">✕</button>
+    </div>
+  </div>
+  <p class="visually-hidden">Anuncios de estado</p>
+  <div id="sr-live-region" class="visually-hidden" aria-live="polite"></div>
+
+  <script defer src="js/routine-data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/telegram.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
